@@ -17,3 +17,54 @@
 | 刘嘉琪 | 数据获取与清洗、特征工程、模型训练与预测、组合构建、容器化封装、回测验证、文档撰写 |
 
 > 本项目由上述成员独立完成。
+## 三、目录结构
+baseline/
+├── src/
+│ ├── features.py 数据加载、特征工程、标签与数据集构建
+│ ├── train.py LightGBM 训练
+│ ├── predict.py 指定交易日选 Top5，输出 result.csv
+│ ├── naive.py 5 日反转对照
+│   ├── backtest.py     年度滚动回测（LightGBM / 反转 / 随机）
+│ └── score.py 组合收益评分与提交格式校验
+├── scripts/
+│ ├── get_data.py 数据获取脚本（akshare 爬取 300 只后复权日线）
+│ └── fix_calendar.py 交易日历生成脚本
+├── tools/
+│ └── run_container.py 容器批量运行与评分
+├── data/ 行情快照与特征缓存（不入库）
+├── models/ 模型文件（不入库）
+├── output/ 预测结果（不入库）
+├── reports/ 回测指标（汇总入库，明细不入库）
+├── Dockerfile 提交镜像定义
+├── run.sh 容器入口：训练 + 预测
+├── train.sh 单独训练
+├── test.sh 单独预测（需已有模型）
+└── requirements.txt 依赖清单
+
+
+## 四、环境搭建
+
+**Python 3.12**（本地与镜像一致）：
+
+```bash
+pip install -r requirements.txt
+主要依赖：lightgbm、pandas、numpy、scikit-learn（版本见 requirements.txt）。
+
+五、数据说明
+5.1 数据来源
+因未获取到主办方提供的冻结快照，本项目自行从公开行情源爬取：
+
+来源：akshare（东方财富公开行情接口）
+抓取脚本：scripts/get_data.py
+抓取日期：2026-11-29
+范围：universe.csv 全部 300 只成分股，2018-01-02 至 2026-10-30，日线，后复权
+未引入付费数据、券商数据及任何测试窗口信息
+生成文件（data/ 目录）：
+文件	         内容
+train.csv.gz	300 只成分股日线，后复权
+universe.csv	股票池，300 只
+index.csv	沪深300指数日线，截至 2026-10-30
+calendar.csv	交易日列表
+meta.json	来源、复权方式、截止日
+5.2 数据一致性说明
+自行爬取的数据与官方快照存在微小偏差（主要来自复权因子算法差异），但字段结构、股票池、时间区间已严格对齐。
