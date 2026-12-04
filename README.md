@@ -68,3 +68,41 @@ calendar.csv	交易日列表
 meta.json	来源、复权方式、截止日
 5.2 数据一致性说明
 自行爬取的数据与官方快照存在微小偏差（主要来自复权因子算法差异），但字段结构、股票池、时间区间已严格对齐。
+
+## 六、运行命令
+
+以下命令均在本目录（`baseline/`）执行。
+
+```bash
+# 1. 训练
+python src/train.py --data data --models models
+
+# 2. 预测：输出恰好 5 行、权重合计为 1
+python src/predict.py --data data --models models --date 2026-10-30 --out output/result.csv
+
+# 3. 对照基准：过去 5 日跌幅最大的 5 只，等权
+python src/naive.py --data data --date 2026-10-30 --out output/naive_result.csv
+
+# 4. 年度滚动回测
+python src/backtest.py --data data --out reports
+run.sh 会先训练再预测，适合按容器入口一键跑完。
+
+Docker
+# 构建（评测环境为 linux/amd64）
+docker build -t team01 .
+
+# 本地验证：数据只读挂载、无网络、输出写到 /app/output
+docker run --rm --network none \
+  -v "$PWD/data:/app/data:ro" \
+  -v "$PWD/output:/app/output" \
+  team01
+
+# 导出提交文件
+docker save -o team01.tar team01
+
+容器约定：
+
+数据挂载在 /app/data（只读），结果写到 /app/output/result.csv
+预测日由挂载数据自动确定，未写死日期
+评测时无网络，全部计算在容器内完成，不依赖外部服务
+镜像支持 linux/amd64
