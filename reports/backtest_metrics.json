@@ -1,0 +1,279 @@
+{
+  "period": "2019-2026",
+  "top_n": 5,
+  "purge_days": 5,
+  "overall": {
+    "lightgbm": {
+      "weeks": 400,
+      "avg_portfolio_return": 0.008086310159324057,
+      "avg_universe_return": 0.0018668268631154205,
+      "avg_excess": 0.006219483296208636,
+      "positive_rate": 0.565,
+      "beat_universe_rate": 0.5425,
+      "best_week": 0.21654674410820007,
+      "worst_week": -0.17870838940143585
+    },
+    "random": {
+      "weeks": 400,
+      "avg_portfolio_return": 0.0033768260190527146,
+      "avg_universe_return": 0.0018668268631154205,
+      "avg_excess": 0.0015099991559372938,
+      "positive_rate": 0.5225,
+      "beat_universe_rate": 0.4975,
+      "best_week": 0.13784989714622498,
+      "worst_week": -0.11458691209554672
+    },
+    "reversal_5d": {
+      "weeks": 400,
+      "avg_portfolio_return": 0.004822477188354241,
+      "avg_universe_return": 0.0018668268631154205,
+      "avg_excess": 0.002955650325238821,
+      "positive_rate": 0.5375,
+      "beat_universe_rate": 0.4925,
+      "best_week": 0.16837811470031738,
+      "worst_week": -0.16407960653305054
+    }
+  },
+  "by_year": {
+    "lightgbm_2019": {
+      "weeks": 51,
+      "avg_portfolio_return": 0.006775363859738789,
+      "avg_universe_return": 0.005076803116346984,
+      "avg_excess": 0.001698560743391806,
+      "positive_rate": 0.5686274509803921,
+      "beat_universe_rate": 0.5098039215686274,
+      "best_week": 0.09484004974365234,
+      "worst_week": -0.11183278262615204
+    },
+    "lightgbm_2020": {
+      "weeks": 52,
+      "avg_portfolio_return": 0.014798389474610584,
+      "avg_universe_return": 0.005658054209421747,
+      "avg_excess": 0.009140335265188836,
+      "positive_rate": 0.5961538461538461,
+      "beat_universe_rate": 0.5769230769230769,
+      "best_week": 0.1224130392074585,
+      "worst_week": -0.08002549409866333
+    },
+    "lightgbm_2021": {
+      "weeks": 52,
+      "avg_portfolio_return": 0.00905509936497905,
+      "avg_universe_return": 0.0005311190996927997,
+      "avg_excess": 0.00852398026528625,
+      "positive_rate": 0.6153846153846154,
+      "beat_universe_rate": 0.5576923076923077,
+      "best_week": 0.14848119020462036,
+      "worst_week": -0.14185690879821777
+    },
+    "lightgbm_2022": {
+      "weeks": 50,
+      "avg_portfolio_return": 0.015733628435991704,
+      "avg_universe_return": -0.0008856536704115569,
+      "avg_excess": 0.01661928210640326,
+      "positive_rate": 0.62,
+      "beat_universe_rate": 0.64,
+      "best_week": 0.12087760865688324,
+      "worst_week": -0.0991007462143898
+    },
+    "lightgbm_2023": {
+      "weeks": 50,
+      "avg_portfolio_return": 0.004742315083713038,
+      "avg_universe_return": -0.001526985070668161,
+      "avg_excess": 0.006269300154381199,
+      "positive_rate": 0.5,
+      "beat_universe_rate": 0.46,
+      "best_week": 0.21654674410820007,
+      "worst_week": -0.10200215876102448
+    },
+    "lightgbm_2024": {
+      "weeks": 51,
+      "avg_portfolio_return": 0.0033941424871776617,
+      "avg_universe_return": 0.001315295739628959,
+      "avg_excess": 0.0020788467475487027,
+      "positive_rate": 0.5294117647058824,
+      "beat_universe_rate": 0.5098039215686274,
+      "best_week": 0.1550869345664978,
+      "worst_week": -0.17870838940143585
+    },
+    "lightgbm_2025": {
+      "weeks": 53,
+      "avg_portfolio_return": 0.009691242516295598,
+      "avg_universe_return": 0.004912946721371966,
+      "avg_excess": 0.004778295794923631,
+      "positive_rate": 0.5849056603773585,
+      "beat_universe_rate": 0.5660377358490566,
+      "best_week": 0.08251352608203888,
+      "worst_week": -0.11234994232654572
+    },
+    "lightgbm_2026": {
+      "weeks": 41,
+      "avg_portfolio_return": -0.001510614852943435,
+      "avg_universe_return": -0.0009965255527143797,
+      "avg_excess": -0.0005140893002290552,
+      "positive_rate": 0.4878048780487805,
+      "beat_universe_rate": 0.5121951219512195,
+      "best_week": 0.11534490436315536,
+      "worst_week": -0.14777454733848572
+    },
+    "random_2019": {
+      "weeks": 51,
+      "avg_portfolio_return": 0.0031042762037067602,
+      "avg_universe_return": 0.005076803116346984,
+      "avg_excess": -0.0019725269126402234,
+      "positive_rate": 0.5490196078431373,
+      "beat_universe_rate": 0.43137254901960786,
+      "best_week": 0.06618280708789825,
+      "worst_week": -0.11458691209554672
+    },
+    "random_2020": {
+      "weeks": 52,
+      "avg_portfolio_return": 0.013523945264751092,
+      "avg_universe_return": 0.005658054209421747,
+      "avg_excess": 0.007865891055329345,
+      "positive_rate": 0.6153846153846154,
+      "beat_universe_rate": 0.5961538461538461,
+      "best_week": 0.13784989714622498,
+      "worst_week": -0.0864759236574173
+    },
+    "random_2021": {
+      "weeks": 52,
+      "avg_portfolio_return": 0.004353351685075233,
+      "avg_universe_return": 0.0005311190996927997,
+      "avg_excess": 0.0038222325853824327,
+      "positive_rate": 0.5769230769230769,
+      "beat_universe_rate": 0.5192307692307693,
+      "best_week": 0.1022610291838646,
+      "worst_week": -0.05787762254476547
+    },
+    "random_2022": {
+      "weeks": 50,
+      "avg_portfolio_return": 0.004085821851622313,
+      "avg_universe_return": -0.0008856536704115569,
+      "avg_excess": 0.0049714755220338705,
+      "positive_rate": 0.58,
+      "beat_universe_rate": 0.58,
+      "best_week": 0.042228519916534424,
+      "worst_week": -0.0409298911690712
+    },
+    "random_2023": {
+      "weeks": 50,
+      "avg_portfolio_return": -0.0012663994631657261,
+      "avg_universe_return": -0.001526985070668161,
+      "avg_excess": 0.0002605856075024349,
+      "positive_rate": 0.46,
+      "beat_universe_rate": 0.56,
+      "best_week": 0.10377434641122818,
+      "worst_week": -0.05067356675863266
+    },
+    "random_2024": {
+      "weeks": 51,
+      "avg_portfolio_return": -0.0054959827776103485,
+      "avg_universe_return": 0.001315295739628959,
+      "avg_excess": -0.006811278517239307,
+      "positive_rate": 0.39215686274509803,
+      "beat_universe_rate": 0.37254901960784315,
+      "best_week": 0.1146700382232666,
+      "worst_week": -0.09895051270723343
+    },
+    "random_2025": {
+      "weeks": 53,
+      "avg_portfolio_return": 0.008384488055148636,
+      "avg_universe_return": 0.004912946721371966,
+      "avg_excess": 0.0034715413337766702,
+      "positive_rate": 0.5471698113207547,
+      "beat_universe_rate": 0.41509433962264153,
+      "best_week": 0.12841257452964783,
+      "worst_week": -0.040448300540447235
+    },
+    "random_2026": {
+      "weeks": 41,
+      "avg_portfolio_return": -0.0010307557279635902,
+      "avg_universe_return": -0.0009965255527143797,
+      "avg_excess": -3.42301752492104e-05,
+      "positive_rate": 0.43902439024390244,
+      "beat_universe_rate": 0.5121951219512195,
+      "best_week": 0.06815529614686966,
+      "worst_week": -0.05334789305925369
+    },
+    "reversal_5d_2019": {
+      "weeks": 51,
+      "avg_portfolio_return": 0.008024698157004975,
+      "avg_universe_return": 0.005076803116346984,
+      "avg_excess": 0.002947895040657992,
+      "positive_rate": 0.6470588235294118,
+      "beat_universe_rate": 0.6078431372549019,
+      "best_week": 0.08474239706993103,
+      "worst_week": -0.1206992119550705
+    },
+    "reversal_5d_2020": {
+      "weeks": 52,
+      "avg_portfolio_return": 0.012566255166837856,
+      "avg_universe_return": 0.005658054209421747,
+      "avg_excess": 0.006908200957416109,
+      "positive_rate": 0.5384615384615384,
+      "beat_universe_rate": 0.5192307692307693,
+      "best_week": 0.16837811470031738,
+      "worst_week": -0.1017787903547287
+    },
+    "reversal_5d_2021": {
+      "weeks": 52,
+      "avg_portfolio_return": 0.0022985465341032697,
+      "avg_universe_return": 0.0005311190996927997,
+      "avg_excess": 0.00176742743441047,
+      "positive_rate": 0.5576923076923077,
+      "beat_universe_rate": 0.46153846153846156,
+      "best_week": 0.1425241231918335,
+      "worst_week": -0.10171572864055634
+    },
+    "reversal_5d_2022": {
+      "weeks": 50,
+      "avg_portfolio_return": 0.00903711301041767,
+      "avg_universe_return": -0.0008856536704115569,
+      "avg_excess": 0.009922766680829228,
+      "positive_rate": 0.54,
+      "beat_universe_rate": 0.58,
+      "best_week": 0.1413252353668213,
+      "worst_week": -0.12591426074504852
+    },
+    "reversal_5d_2023": {
+      "weeks": 50,
+      "avg_portfolio_return": -0.0002984630095306784,
+      "avg_universe_return": -0.001526985070668161,
+      "avg_excess": 0.0012285220611374826,
+      "positive_rate": 0.36,
+      "beat_universe_rate": 0.36,
+      "best_week": 0.1585865020751953,
+      "worst_week": -0.047922976315021515
+    },
+    "reversal_5d_2024": {
+      "weeks": 51,
+      "avg_portfolio_return": 0.00681104910943438,
+      "avg_universe_return": 0.001315295739628959,
+      "avg_excess": 0.0054957533698054215,
+      "positive_rate": 0.5882352941176471,
+      "beat_universe_rate": 0.5686274509803921,
+      "best_week": 0.1276097297668457,
+      "worst_week": -0.08978479355573654
+    },
+    "reversal_5d_2025": {
+      "weeks": 53,
+      "avg_portfolio_return": 0.005544104839879404,
+      "avg_universe_return": 0.004912946721371966,
+      "avg_excess": 0.0006311581185074383,
+      "positive_rate": 0.5849056603773585,
+      "beat_universe_rate": 0.49056603773584906,
+      "best_week": 0.1303708553314209,
+      "worst_week": -0.12303119897842407
+    },
+    "reversal_5d_2026": {
+      "weeks": 41,
+      "avg_portfolio_return": -0.008082243420819684,
+      "avg_universe_return": -0.0009965255527143797,
+      "avg_excess": -0.007085717868105304,
+      "positive_rate": 0.4634146341463415,
+      "beat_universe_rate": 0.3170731707317073,
+      "best_week": 0.16258955001831055,
+      "worst_week": -0.16407960653305054
+    }
+  }
+}
