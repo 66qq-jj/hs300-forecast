@@ -129,7 +129,3 @@ docker save -o team01.tar team01
 本方案平均超额收益为随机选股的 **4.1 倍**、5 日反转的 **2.1 倍**；跑赢全池占比同为三组中最高。
 
 完整指标见 `reports/backtest_metrics.json`。
-
-## 十、复现性
-
-固定数据快照与依赖版本后，训练与预测结果可复现。随机种子为 42，LightGBM 开启 `deterministic`。
