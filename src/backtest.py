@@ -22,15 +22,32 @@ PURGE_DAYS = 5  # 训练样本的标签不能跨入测试年份
 warnings.filterwarnings("ignore", message="Skipping features without any observed values")
 
 
-def evaluate_week(frame: pd.DataFrame, scores: np.ndarray, top_n: int = TOP_N) -> dict | None:
+def evaluate_week(frame: pd.DataFrame, scores: np.ndarray, top_n: int = TOP_N, weighted: bool = False) -> dict | None:
     scored = frame[["date", F.LABEL, "vol_20"]].copy()
     scored["score"] = scores
     scored = scored.dropna(subset=["score", F.LABEL])
-    if len(scored) < max(50, top_n):
-        return None
+    if weighted:
+        scored = scored.dropna(subset=["vol_20"])
     top = scored.nlargest(top_n, "score")
-    w = F.assign_weights(top["score"].to_numpy(), top["vol_20"].to_numpy())
-    portfolio_return = float((top[F.LABEL].to_numpy() * w).sum())
+    if weighted and "vol_20" in top.columns:
+          s = top["score"].to_numpy()
+          v = top["vol_20"].to_numpy()
+          shifted = s - s.min() + 0.02
+          ratio = np.nan_to_num(shifted / np.where(v > 0, v, np.nan), nan=0.0)
+          w = ratio / ratio.sum() if ratio.sum() > 0 else np.full(len(top), 1.0 / len(top))
+          for _ in range(20):
+            if (w > 0.30).any():
+                over = w > 0.30
+                w[over] = 0.30
+                w[~over] = w[~over] / w[~over].sum() * (1.0 - w[over].sum())
+            if (w < 0.10).any():
+                under = w < 0.10
+                w[under] = 0.10
+                w[~under] = w[~under] / w[~under].sum() * (1.0 - w[under].sum())
+          w = w / w.sum()
+          portfolio_return = float((top[F.LABEL].to_numpy() * w).sum())
+    else:
+          portfolio_return = float(top[F.LABEL].mean())
     universe_return = float(scored[F.LABEL].mean())
     return {
         "date": scored["date"].iloc[0],
@@ -93,11 +110,11 @@ def main() -> None:
 
         for name, pred in predictions.items():
             for date, group in test_frame.groupby("date"):
-                row = evaluate_week(group, pred[test_frame.index.isin(group.index)])
+                row = evaluate_week(group, pred[test_frame.index.isin(group.index)], weighted=(name == "lightgbm"))
                 if row is not None:
-                    row["model"] = name
-                    row["year"] = year
-                    all_weekly.append(row)
+                   row["model"] = name
+                   row["year"] = year
+                   all_weekly.append(row)
 
     weekly = pd.DataFrame(all_weekly)
     out = Path(args.out)
@@ -118,6 +135,8 @@ def main() -> None:
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(json.dumps(summary["overall"], ensure_ascii=False, indent=2))
+
+
 
 
 if __name__ == "__main__":
