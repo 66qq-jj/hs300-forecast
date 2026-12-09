@@ -254,3 +254,31 @@ def make_model_frame(dataset: pd.DataFrame, dates: pd.DatetimeIndex, min_history
     df = dataset[dataset["date"].isin(dates)].copy()
     df = df[df["hist_days"] >= min_history]
     return df
+    # ===== 组合权重：预测收益 / 20日波动率，单只约束 10%~30% =====
+WEIGHT_LOW, WEIGHT_HIGH = 0.10, 0.30
+WEIGHT_EPS, WEIGHT_ITER = 0.02, 20
+
+
+def assign_weights(scores, vols):
+    """输入同一期预测分数与 vol_20，返回合计=1、单只在[10%,30%]的权重。"""
+    scores = np.asarray(scores, dtype=float)
+    vols = np.asarray(vols, dtype=float)
+    n = len(scores)
+    if n == 0:
+        return np.array([], dtype=float)
+    shifted = scores - np.nanmin(scores) + WEIGHT_EPS
+    ratio = shifted / np.where(vols > 0, vols, np.nan)
+    ratio = np.nan_to_num(ratio, nan=0.0, posinf=0.0, neginf=0.0)
+    if ratio.sum() <= 0:
+        return np.full(n, 1.0 / n)
+    w = ratio / ratio.sum()
+    for _ in range(WEIGHT_ITER):
+        if (w > WEIGHT_HIGH).any():
+            over = w > WEIGHT_HIGH
+            w[over] = WEIGHT_HIGH
+            w[~over] = w[~over] / w[~over].sum() * (1.0 - w[over].sum())
+        if (w < WEIGHT_LOW).any():
+            under = w < WEIGHT_LOW
+            w[under] = WEIGHT_LOW
+            w[~under] = w[~under] / w[~under].sum() * (1.0 - w[under].sum())
+    return w / w.sum()
