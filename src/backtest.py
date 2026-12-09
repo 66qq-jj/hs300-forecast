@@ -23,13 +23,14 @@ warnings.filterwarnings("ignore", message="Skipping features without any observe
 
 
 def evaluate_week(frame: pd.DataFrame, scores: np.ndarray, top_n: int = TOP_N) -> dict | None:
-    scored = frame[["date", F.LABEL]].copy()
+    scored = frame[["date", F.LABEL, "vol_20"]].copy()
     scored["score"] = scores
     scored = scored.dropna(subset=["score", F.LABEL])
     if len(scored) < max(50, top_n):
         return None
     top = scored.nlargest(top_n, "score")
-    portfolio_return = float(top[F.LABEL].mean())
+    w = F.assign_weights(top["score"].to_numpy(), top["vol_20"].to_numpy())
+    portfolio_return = float((top[F.LABEL].to_numpy() * w).sum())
     universe_return = float(scored[F.LABEL].mean())
     return {
         "date": scored["date"].iloc[0],
