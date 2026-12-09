@@ -1,4 +1,4 @@
-"""加载模型，在指定交易日选出 Top5 股票并等权配置。
+"""加载模型，在指定交易日选出 Top5 股票并按预测收益/20日波动率加权（单只 10%~30%）。
 
 输出 output/result.csv，列为 stock_id,weight，共 5 行、权重合计为 1。
 """
@@ -36,11 +36,12 @@ def predict_for_date(
     if len(frame) < top_n:
         raise SystemExit(f"{date} 可评分股票仅 {len(frame)} 只，不足 {top_n} 只")
 
-    top = frame.sort_values(["score", "code"], ascending=[False, True]).head(top_n)
+    top = frame.sort_values(["score", "code"], ascending=[False, True]).head(top_n).copy()
+    weights = F.assign_weights(top["score"].to_numpy(), top["vol_20"].to_numpy())
     return pd.DataFrame(
         {
             "stock_id": top["code"].astype(str).str.zfill(6).to_numpy(),
-            "weight": np.full(len(top), 1.0 / top_n),
+            "weight": weights,
         }
     )
 
