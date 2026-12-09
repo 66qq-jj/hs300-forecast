@@ -1,4 +1,4 @@
-"""加载模型，在指定交易日选出 Top5 股票并按预测收益/20日波动率加权（单只 10%~30%）。
+"""加载模型，在指定交易日选出 Top5 股票并等权配置。
 
 输出 output/result.csv，列为 stock_id,weight，共 5 行、权重合计为 1。
 """
@@ -36,9 +36,27 @@ def predict_for_date(
     if len(frame) < top_n:
         raise SystemExit(f"{date} 可评分股票仅 {len(frame)} 只，不足 {top_n} 只")
 
-    top = frame.sort_values(["score", "code"], ascending=[False, True]).head(top_n).copy()
-    weights = F.assign_weights(top["score"].to_numpy(), top["vol_20"].to_numpy())
-    return pd.DataFrame(
+    top = frame.sort_values(["score", "code"], ascending=[False, True]).head(top_n)
+    scores = top["score"].to_numpy()
+    vol = top["vol_20"].to_numpy()
+    shifted = scores - scores.min() + 0.02          # 平移成正数，避免负权重
+    ratio = shifted / np.where(vol > 0, vol, np.nan)  # 收益 / 波动率
+    ratio = np.nan_to_num(ratio, nan=0.0)
+    if ratio.sum() <= 0:
+        weights = np.full(len(top), 1.0 / len(top))
+    else:
+        weights = ratio / ratio.sum()
+        for _ in range(20):
+            if (weights > 0.30).any():
+                over = weights > 0.30
+                weights[over] = 0.30
+                weights[~over] = weights[~over] / weights[~over].sum() * (1.0 - weights[over].sum())
+            if (weights < 0.10).any():
+                under = weights < 0.10
+                weights[under] = 0.10
+                weights[~under] = weights[~under] / weights[~under].sum() * (1.0 - weights[under].sum())
+        weights = weights / weights.sum()
+        return pd.DataFrame(
         {
             "stock_id": top["code"].astype(str).str.zfill(6).to_numpy(),
             "weight": weights,
