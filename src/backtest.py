@@ -27,27 +27,13 @@ def evaluate_week(frame: pd.DataFrame, scores: np.ndarray, top_n: int = TOP_N, w
     scored["score"] = scores
     scored = scored.dropna(subset=["score", F.LABEL])
     if weighted:
-        scored = scored.dropna(subset=["vol_20"])
+        scored["vol_20"] = scored["vol_20"].fillna(scored["vol_20"].median())
     top = scored.nlargest(top_n, "score")
-    if weighted and "vol_20" in top.columns:
-          s = top["score"].to_numpy()
-          v = top["vol_20"].to_numpy()
-          shifted = s - s.min() + 0.02
-          ratio = np.nan_to_num(shifted / np.where(v > 0, v, np.nan), nan=0.0)
-          w = ratio / ratio.sum() if ratio.sum() > 0 else np.full(len(top), 1.0 / len(top))
-          for _ in range(20):
-            if (w > 0.30).any():
-                over = w > 0.30
-                w[over] = 0.30
-                w[~over] = w[~over] / w[~over].sum() * (1.0 - w[over].sum())
-            if (w < 0.10).any():
-                under = w < 0.10
-                w[under] = 0.10
-                w[~under] = w[~under] / w[~under].sum() * (1.0 - w[under].sum())
-          w = w / w.sum()
-          portfolio_return = float((top[F.LABEL].to_numpy() * w).sum())
+    if weighted:
+        w = F.assign_weights(top["score"].to_numpy(), top["vol_20"].to_numpy())
+        portfolio_return = float((top[F.LABEL].to_numpy() * w).sum())
     else:
-          portfolio_return = float(top[F.LABEL].mean())
+        portfolio_return = float(top[F.LABEL].mean())
     universe_return = float(scored[F.LABEL].mean())
     return {
         "date": scored["date"].iloc[0],
