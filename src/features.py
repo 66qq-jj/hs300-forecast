@@ -254,7 +254,7 @@ def make_model_frame(dataset: pd.DataFrame, dates: pd.DatetimeIndex, min_history
     df = dataset[dataset["date"].isin(dates)].copy()
     df = df[df["hist_days"] >= min_history]
     return df
-    # ===== 组合权重：预测收益 / 20日波动率，单只约束 10%~30% =====
+# ===== 组合权重：预测收益 / 20日波动率，单只约束 10%~30% =====
 WEIGHT_LOW, WEIGHT_HIGH = 0.10, 0.30
 WEIGHT_EPS, WEIGHT_ITER = 0.02, 20
 
